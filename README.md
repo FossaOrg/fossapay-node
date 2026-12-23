@@ -161,8 +161,8 @@ const account = await fossapay.collections.createAccount(
 
 ```ts
 const cryptoWallet = await fossapay.wallets.crypto.create(
-  { customerId: customer.id, network: "solana" },
-  { idempotencyKey: "solana-wallet-ada" },
+  { customerId: customer.id, network: "stellar" }, // or solana
+  { idempotencyKey: "crypto-wallet-ada" },
 );
 ```
 
@@ -181,7 +181,7 @@ const masterFiatWallet = await fossapay.wallets.fiat.getMaster();
 const cryptoWallets = await fossapay.wallets.crypto.list();
 const cryptoById = await fossapay.wallets.crypto.retrieve("CRYPTO_WALLET_ID");
 const cryptoByAddress = await fossapay.wallets.crypto.retrieveByAddress("WALLET_ADDRESS");
-const balances = await fossapay.wallets.crypto.getCustomerBalance(customer.id, "solana");
+const balances = await fossapay.wallets.crypto.getCustomerBalance(customer.id, "stellar"); // or "solana"
 const masterCryptoWallets = await fossapay.wallets.crypto.getMaster();
 ```
 
@@ -189,8 +189,8 @@ Create a master stablecoin wallet when the business does not already have one fo
 
 ```ts
 await fossapay.wallets.crypto.createMaster(
-  "solana",
-  { idempotencyKey: "master-solana-wallet" },
+  "stellar", // or solana
+  { idempotencyKey: "master-crypto-wallet" },
 );
 ```
 
